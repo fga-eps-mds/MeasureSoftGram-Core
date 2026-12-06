@@ -43,6 +43,13 @@ pip install -r requirements.txt
 from resources.analysis import calculate_measures
 ```
 
+### Pesos qualitativos (AHP) e validação única
+
+O pacote também centraliza a definição e a validação de pesos do modelo de qualidade consumidas por Core, CLI e Service:
+
+- **`src/core/ahp.py` (`core.ahp`)**: calcula pesos por comparação par a par (AHP via `AHPy`) usando a escala ímpar de Saaty (`1`, `3`, `5`, `7`, `9`), razão de consistência máxima `CR <= 0,10` e conversão linear das prioridades em pesos inteiros de `0` a `100` que somam `100` (sem raiz).
+- **`src/core/weights.py` (`core.weights`)**: concentra a validação única de pesos do modelo de qualidade, evitando divergência entre a CLI e o Service.
+
 ---
 
 ## Como Rodar os Testes
