@@ -5,9 +5,13 @@ import numpy as np
 from util.exceptions import (
     InvalidCheckThreshold,
     InvalidMetricValue,
+    InvalidReleaseMatrix,
     InvalidThresholdValue,
     ValuesAndWeightsOfDifferentSizes,
 )
+
+MIN_THRESHOLD_NOT_ZERO = "min_threshold is not equal to 0"
+MIN_THRESHOLD_NOT_LESS_THAN_MAX = "min_threshold is greater or equal to max_threshold"
 
 
 class Checker:
@@ -16,12 +20,10 @@ class Checker:
         min_threshold: float, max_threshold: float
     ):
         if min_threshold != 0:
-            raise InvalidThresholdValue("min_threshold is not equal to 0")
+            raise InvalidThresholdValue(MIN_THRESHOLD_NOT_ZERO)
 
         if min_threshold >= max_threshold:
-            raise InvalidThresholdValue(
-                "min_threshold is greater or equal to max_threshold"
-            )
+            raise InvalidThresholdValue(MIN_THRESHOLD_NOT_LESS_THAN_MAX)
 
     @staticmethod
     def check_comment_files_density_threshold(
@@ -30,9 +32,7 @@ class Checker:
         if min_threshold < 0:
             raise InvalidThresholdValue("min_threshold is lesser than 0")
         if min_threshold >= max_threshold:
-            raise InvalidThresholdValue(
-                "min_threshold is greater or equal to max_threshold"
-            )
+            raise InvalidThresholdValue(MIN_THRESHOLD_NOT_LESS_THAN_MAX)
         if max_threshold > 100:
             raise InvalidThresholdValue("max_threshold is greater than 100")
 
@@ -41,15 +41,16 @@ class Checker:
         min_threshold: float, max_threshold: float
     ):
         if min_threshold != 0:
-            raise InvalidThresholdValue("min_threshold is not equal to 0")
+            raise InvalidThresholdValue(MIN_THRESHOLD_NOT_ZERO)
 
         if min_threshold >= max_threshold:
-            raise InvalidThresholdValue(
-                "min_threshold is greater or equal to max_threshold"
-            )
+            raise InvalidThresholdValue(MIN_THRESHOLD_NOT_LESS_THAN_MAX)
 
         if max_threshold > 100:
             raise InvalidThresholdValue("max_threshold is greater than 100")
+
+    # Mesmas regras da absence_of_duplications: percentual com minimo 0 e maximo 100.
+    check_technical_debt_ratio_threshold = check_absence_of_duplications_threshold
 
     @staticmethod
     def check_test_coverage_threshold(min_threshold, max_threshold):
@@ -57,27 +58,18 @@ class Checker:
             raise InvalidThresholdValue("min_threshold is lesser than 0")
 
         if min_threshold >= max_threshold:
-            raise InvalidThresholdValue(
-                "min_threshold is greater or equal to max_threshold"
-            )
+            raise InvalidThresholdValue(MIN_THRESHOLD_NOT_LESS_THAN_MAX)
 
         if max_threshold != 100:
             raise InvalidThresholdValue("max_threshold is not equal to 100")
 
-    @staticmethod
-    def check_fast_test_builds_threshold(min_threshold: float, max_threshold: float):
-        if min_threshold != 0:
-            raise InvalidThresholdValue(("min_threshold is not equal to 0"))
-
-        if min_threshold >= max_threshold:
-            raise InvalidThresholdValue(
-                "min_threshold is greater or equal to max_threshold"
-            )
+    # Mesmas regras da non_complex_files_density: mínimo 0 e menor que o máximo.
+    check_fast_test_builds_threshold = check_non_complex_files_density_threshold
 
     @staticmethod
     def check_passed_tests_threshold(min_threshold: float, max_threshold: float):
         if min_threshold != 0:
-            raise InvalidThresholdValue("min_threshold is not equal to 0")
+            raise InvalidThresholdValue(MIN_THRESHOLD_NOT_ZERO)
 
         if max_threshold != 1:
             raise InvalidThresholdValue("max_threshold is not equal to 1")
@@ -102,9 +94,6 @@ class Checker:
         if not isinstance(metric_values, (list, np.ndarray)):
             raise InvalidMetricValue(f'"{metric}" is not a list or a np.ndarray')
 
-        # if not len(metric_values):
-        #     raise InvalidMetricValue(f'"{metric}" is empty')
-
         for value in metric_values:
             Checker.check_metric_value(value, metric)
 
@@ -113,6 +102,17 @@ class Checker:
         if len(values) != len(weights):
             raise ValuesAndWeightsOfDifferentSizes(
                 "The length of weight and values are not equal",
+            )
+
+    @staticmethod
+    def check_release_matrix(rd):
+        if rd.ndim != 2 or rd.shape[0] < 3 or rd.shape[1] < 2:
+            raise InvalidReleaseMatrix(
+                "The release matrix must have at least 3 releases and 2 characteristics"
+            )
+        if np.isnan(rd).any() or (rd < 0).any() or (rd > 1).any():
+            raise InvalidReleaseMatrix(
+                "The release matrix values must be between 0 and 1"
             )
 
     @staticmethod

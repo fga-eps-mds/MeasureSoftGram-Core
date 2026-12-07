@@ -4,7 +4,7 @@ DEFAULT_PRE_CONFIG = {
     "characteristics": [
         {
             "key": "reliability",
-            "weight": 25,
+            "weight": 34,
             "subcharacteristics": [
                 {
                     "key": "testing_status",
@@ -46,7 +46,7 @@ DEFAULT_PRE_CONFIG = {
         },
         {
             "key": "maintainability",
-            "weight": 25,
+            "weight": 33,
             "subcharacteristics": [
                 {
                     "key": "modifiability",
@@ -54,21 +54,27 @@ DEFAULT_PRE_CONFIG = {
                     "measures": [
                         {
                             "key": "non_complex_file_density",
-                            "weight": 33,
+                            "weight": 25,
                             "min_threshold": 0,
                             "max_threshold": 10,
                         },
                         {
                             "key": "commented_file_density",
-                            "weight": 33,
+                            "weight": 25,
                             "min_threshold": 10,
                             "max_threshold": 30,
                         },
                         {
                             "key": "duplication_absense",
-                            "weight": 34,
+                            "weight": 25,
                             "min_threshold": 0,
                             "max_threshold": 5,
+                        },
+                        {
+                            "key": "technical_debt_ratio",
+                            "weight": 25,
+                            "min_threshold": 0,
+                            "max_threshold": 20,
                         },
                     ],
                 }
@@ -76,7 +82,7 @@ DEFAULT_PRE_CONFIG = {
         },
         {
             "key": "functional_suitability",
-            "weight": 25,
+            "weight": 33,
             "subcharacteristics": [
                 {
                     "key": "functional_completeness",
@@ -90,42 +96,6 @@ DEFAULT_PRE_CONFIG = {
                         },
                     ],
                 }
-            ],
-        },
-        {
-            "key": "performance_efficiency",
-            "weight": 25,
-            "subcharacteristics": [
-                {
-                    "key": "resource_utilization",
-                    "weight": 50,
-                    "measures": [
-                        {
-                            "key": "cpu_utilization",
-                            "weight": 50,
-                            "min_threshold": 0.0,
-                            "max_threshold": 0.33,
-                        },
-                        {
-                            "key": "memory_utilization",
-                            "weight": 50,
-                            "min_threshold": 0.0,
-                            "max_threshold": 0.33,
-                        },
-                    ],
-                },
-                {
-                    "key": "time_behaviour",
-                    "weight": 50,
-                    "measures": [
-                        {
-                            "key": "response_time",
-                            "weight": 100,
-                            "min_threshold": 0.0,
-                            "max_threshold": 0.66,
-                        },
-                    ],
-                },
             ],
         },
     ]
